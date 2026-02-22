@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAN10 - Live Sports</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://vjs.zencdn.net/7.20.3/video-js.css" rel="stylesheet" />
+    <style>
+        body { background-color: #0f172a; color: white; font-family: sans-serif; margin: 0; }
+        .gradient-text { background: linear-gradient(to right, #22c55e, #f97316); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .video-js { width: 100%; height: 220px; border-radius: 1rem; overflow: hidden; }
+    </style>
+</head>
+<body class="pb-24">
+    <header class="p-6 flex justify-between items-center">
+        <h1 class="text-4xl font-black gradient-text italic">FAN10</h1>
+        <div class="text-green-500 font-bold text-xs animate-pulse">● EN VIVO</div>
+    </header>
+
+    <section class="px-4 mb-6">
+        <div id="player-container">
+            <video id="my-video" class="video-js vjs-big-play-centered" controls preload="auto" data-setup='{}'>
+                <p class="vjs-no-js">Habilita JavaScript</p>
+            </video>
+        </div>
+        <h2 id="video-title" class="mt-4 text-xl font-bold italic text-gray-200">Selecciona un canal</h2>
+    </section>
+
+    <section class="px-4">
+        <h3 class="text-gray-500 uppercase text-[10px] font-bold mb-4 tracking-[0.2em]">Canales Disponibles</h3>
+        <div id="grid-canales" class="grid grid-cols-2 gap-4"></div>
+    </section>
+
+    <nav class="fixed bottom-0 w-full bg-slate-950/95 backdrop-blur-md border-t border-slate-800 flex justify-around p-4 z-50">
+        <button class="text-green-500 flex flex-col items-center"><span>🏠</span><span class="text-[10px] mt-1">Inicio</span></button>
+        <button class="text-gray-500 flex flex-col items-center"><span>⚽</span><span class="text-[10px] mt-1">Partidos</span></button>
+        <button class="text-gray-500 flex flex-col items-center"><span>📺</span><span class="text-[10px] mt-1">Canales</span></button>
+    </nav>
+
+    <script src="https://vjs.zencdn.net/7.20.3/video.min.js"></script>
+    <script>
+        const canales = [
+            { nombre: "Canal Prueba 1", url: "https://vjs.zencdn.net/v/oceans.mp4", logo: "⚽" },
+            { nombre: "Canal Prueba 2", url: "https://vjs.zencdn.net/v/oceans.mp4", logo: "📺" }
+        ];
+        const grid = document.getElementById('grid-canales');
+        const player = videojs('my-video');
+        canales.forEach(canal => {
+            const card = document.createElement('div');
+            card.className = "bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col items-center transition-all active:scale-90";
+            card.innerHTML = `<span class="text-3xl mb-2">${canal.logo}</span><span class="text-xs font-bold text-gray-300 text-center">${canal.nombre}</span>`;
+            card.onclick = () => {
+                player.src({ type: 'video/mp4', src: canal.url });
+                player.play();
+                document.getElementById('video-title').innerText = canal.nombre;
+            };
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
